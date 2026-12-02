@@ -1,0 +1,13 @@
+# Copy these values to ~/.gradle/gradle.properties. Never commit real values.
+# Use an absolute path. Back up this keystore and its passwords securely.
+CASHRUSH_KEYSTORE_FILE=/absolute/path/to/cashrush-upload.jks
+CASHRUSH_KEYSTORE_PASSWORD=replace_me
+CASHRUSH_KEY_ALIAS=cashrush-upload
+CASHRUSH_KEY_PASSWORD=replace_me
+
+# Enable these only after your AdMob app and all three ad units are ready.
+CASHRUSH_LIVE_ADS=true
+CASHRUSH_AD_APP_ID=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
+CASHRUSH_AD_BANNER_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+CASHRUSH_AD_INTERSTITIAL_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+CASHRUSH_AD_REWARDED_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX

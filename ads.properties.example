@@ -1,0 +1,7 @@
+# Copy the following into ~/.gradle/gradle.properties (Ubuntu), NOT a public repository.
+# Enable only after confirming the new account is eligible and creating real ad units.
+CASHRUSH_LIVE_ADS=true
+CASHRUSH_AD_APP_ID=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
+CASHRUSH_AD_BANNER_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+CASHRUSH_AD_INTERSTITIAL_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+CASHRUSH_AD_REWARDED_ID=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX

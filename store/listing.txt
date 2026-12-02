@@ -1,0 +1,16 @@
+APP TITLE (proposed): Cash Rush: Money Challenge
+SHORT DESCRIPTION: Count virtual money, solve cash puzzles and beat the clock!
+FULL DESCRIPTION:
+Count fast. Think smart. Cash Rush is a virtual money-counting puzzle game for quick brain-training sessions.
+Tap illustrated play-money notes and coins to match a target amount. Work through Classic levels, race against the clock in Time Rush, or calculate change in Cashier Challenge. Try a daily puzzle and earn virtual coins for hints.
+Features:
+• Classic, Time Rush, Cashier and Daily Challenge modes
+• Six currency modes: USD, BDT, EUR, GBP, INR and JPY
+• Up to 1,000 procedurally generated levels per main mode and currency
+• Local progress, high scores and daily rewards
+• Undo, clear, hints and adjustable sound, vibration and theme
+• Offline gameplay; optional advertising requires internet
+Cash Rush is a puzzle game. All currency illustrations and coins are simulated. No actual cash earnings, payments, gambling or withdrawal are provided.
+CATEGORY: Games / Puzzle
+PRICE: Free
+NOTE: Verify the proposed title's availability and trademark status before publishing. Review the store text against the final build.
