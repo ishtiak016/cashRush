@@ -9,10 +9,12 @@ val releaseApp = configured("CASHRUSH_AD_APP_ID", sampleApp)
 val releaseBanner = configured("CASHRUSH_AD_BANNER_ID", sampleBanner)
 val releaseInterstitial = configured("CASHRUSH_AD_INTERSTITIAL_ID", sampleInterstitial)
 val releaseRewarded = configured("CASHRUSH_AD_REWARDED_ID", sampleRewarded)
-val releaseStoreFile = providers.gradleProperty("CASHRUSH_KEYSTORE_FILE").orNull?.trim()
-val releaseStorePassword = providers.gradleProperty("CASHRUSH_KEYSTORE_PASSWORD").orNull
-val releaseKeyAlias = providers.gradleProperty("CASHRUSH_KEY_ALIAS").orNull?.trim()
-val releaseKeyPassword = providers.gradleProperty("CASHRUSH_KEY_PASSWORD").orNull
+fun secretProperty(name: String): String? = providers.gradleProperty(name)
+    .orElse(providers.environmentVariable(name)).orNull
+val releaseStoreFile = secretProperty("CASHRUSH_KEYSTORE_FILE")?.trim()
+val releaseStorePassword = secretProperty("CASHRUSH_KEYSTORE_PASSWORD")
+val releaseKeyAlias = secretProperty("CASHRUSH_KEY_ALIAS")?.trim()
+val releaseKeyPassword = secretProperty("CASHRUSH_KEY_PASSWORD")
 val releaseSigningReady = listOf(releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword).all { !it.isNullOrBlank() }
 if (liveAds) {
     require(Regex("ca-app-pub-[0-9]{16}~[0-9]{10}").matches(releaseApp) && releaseApp != sampleApp) { "Set a real AdMob app ID." }
@@ -60,7 +62,7 @@ tasks.register("releaseReadiness") {
     group = "verification"
     description = "Checks whether local signing and live-ad properties are ready for a Play release."
     doLast {
-        check(releaseSigningReady) { "Release signing is not configured. Copy release.properties.example values into ~/.gradle/gradle.properties." }
+        check(releaseSigningReady) { "Release signing is not configured. Run scripts/build-signed-release.sh or configure the four CASHRUSH_KEY* values." }
         check(!liveAds || listOf(releaseApp, releaseBanner, releaseInterstitial, releaseRewarded).none { it.contains("XXXX") }) { "Live AdMob IDs are incomplete." }
         println("Release signing: ready")
         println("Live ads: ${if (liveAds) "enabled with production IDs" else "disabled"}")
