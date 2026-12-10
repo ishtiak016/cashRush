@@ -1,11 +1,12 @@
 package com.skprime.cashrush
 
-import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import android.view.WindowInsets
 import android.webkit.*
 import android.widget.LinearLayout
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.webkit.WebViewAssetLoader
 import com.google.android.gms.ads.*
 import com.google.android.gms.ads.interstitial.InterstitialAd
@@ -14,7 +15,7 @@ import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.ump.*
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private lateinit var web: WebView
     private lateinit var root: LinearLayout
     private var banner: AdView? = null
@@ -38,6 +39,12 @@ class MainActivity : Activity() {
                 return if (request.url.toString().startsWith(origin)) loader.shouldInterceptRequest(request.url) else WebResourceResponse("text/plain", "UTF-8", null)
             }
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = !request.url.toString().startsWith(origin)
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                if (url == origin + "index.html") {
+                    view.evaluateJavascript("window.CashRush && window.CashRush.ensureReady()", null)
+                }
+            }
         }
         web.addJavascriptInterface(Bridge(), "NativeGame")
         root.addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -51,6 +58,9 @@ class MainActivity : Activity() {
             root.requestApplyInsets()
         }
         web.loadUrl(origin + "index.html")
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() { js("window.CashRush && window.CashRush.back()") }
+        })
         if (BuildConfig.ADS_ENABLED) {
             consent.requestConsentInfoUpdate(this, ConsentRequestParameters.Builder().build(), {
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(this) { _ -> startAds() }
@@ -124,6 +134,5 @@ class MainActivity : Activity() {
     }
     override fun onPause() { js("window.CashRush && window.CashRush.pauseForBackground()"); web.onPause(); banner?.pause(); super.onPause() }
     override fun onResume() { super.onResume(); if (::web.isInitialized) web.onResume(); banner?.resume() }
-    @Deprecated("Handled by game navigation") override fun onBackPressed() { js("window.CashRush && window.CashRush.back()") }
     override fun onDestroy() { banner?.destroy(); web.removeJavascriptInterface("NativeGame"); web.destroy(); super.onDestroy() }
 }

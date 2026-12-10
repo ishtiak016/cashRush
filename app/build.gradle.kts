@@ -25,7 +25,7 @@ if (liveAds) {
 android {
     namespace = "com.skprime.cashrush"
     compileSdk = 36
-    defaultConfig { applicationId = "com.skprime.cashrush"; minSdk = 24; targetSdk = 36; versionCode = 1; versionName = "1.0.0" }
+    defaultConfig { applicationId = "com.skprime.cashrush"; minSdk = 24; targetSdk = 36; versionCode = 2; versionName = "1.0.1" }
     buildFeatures { buildConfig = true }
     signingConfigs {
         create("release") {
@@ -70,6 +70,7 @@ tasks.register("releaseReadiness") {
 }
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 dependencies {
+    implementation("androidx.activity:activity-ktx:1.10.1")
     implementation("androidx.webkit:webkit:1.14.0")
     implementation("com.google.android.gms:play-services-ads:25.5.0")
     implementation("com.google.android.ump:user-messaging-platform:3.2.0")
